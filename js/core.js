@@ -81,7 +81,7 @@ function renderNav() {
 }
 function setTab(t) { S.tab = t; store.set("tab", t); try { history.replaceState(null, "", "#" + t); } catch (e) {} render(); window.scrollTo(0, 0); }
 document.addEventListener("click", e => {
-  const tb = e.target.closest("[data-tab]"); if (tb) { if (tb.dataset.tab === S.tab) { S.fsel = null; render(); } else setTab(tb.dataset.tab); return; }
+  const tb = e.target.closest("button[data-tab]"); if (tb) { if (tb.dataset.tab === S.tab) { S.fsel = null; render(); } else setTab(tb.dataset.tab); return; }
   const pb = e.target.closest("[data-p]"); if (pb) { e.preventDefault(); openParam(pb.dataset.pm || S.model, pb.dataset.p); return; }
   const cp = e.target.closest("[data-copy]"); if (cp) copyText(cp.dataset.copy);
 });

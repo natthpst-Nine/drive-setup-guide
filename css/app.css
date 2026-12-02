@@ -546,7 +546,7 @@ table.mt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .foot { color: var(--muted); font-size: 12px; line-height: 1.6; padding-block: 0 28px; }
 .mref { font-size: 13.5px; } .mlink { overflow-wrap: anywhere; }
 /* Faults page: one search box (the header one is hidden), a fault shown as two boxes – ABB manual facts / TG Control advice */
-body[data-tab="fault"] .top .search { display: none; }
+body[data-page="fault"] .top .search { display: none; }
 .fview { padding: 0; display: grid; gap: 12px; }
 .fview .back { margin: 0; justify-self: start; }
 .fbox { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
@@ -661,8 +661,8 @@ body[data-tab="fault"] .top .search { display: none; }
 #lcd { contain: content; }
 .spin { will-change: transform; }
 /* every tap shows that it registered */
-.btn:active, .seg button:active, .chip:active, .ftile:active, .plink:active, .list button:active, .dibtn:active, .xc:active, [data-tab]:active { transform: scale(.97); filter: brightness(.94); }
-.btn, .seg button, .ftile, .plink, .list button, .dibtn, .chip, [data-tab], .tick, .pno { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.btn:active, .seg button:active, .chip:active, .ftile:active, .plink:active, .list button:active, .dibtn:active, .xc:active, button[data-tab]:active { transform: scale(.97); filter: brightness(.94); }
+.btn, .seg button, .ftile, .plink, .list button, .dibtn, .chip, button[data-tab], .tick, .pno { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 
 /* password lock */
 body.locked .search, body.locked .model, body.locked .tabs, body.locked .bnav, body.locked .foot .linkbtn { display: none; }
