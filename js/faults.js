@@ -20,11 +20,14 @@ function renderFault() {
   const inp = $("#fq"); inp.addEventListener("input", () => { S.fq = inp.value; $("#flist").innerHTML = faultListHtml(); });
 }
 function faultView(f) {
-  const m = S.model, t = tipFor(f[2]), extra = f[2].split(" · ").slice(1).join(" ");
+  const m = S.model, t = tipFor(f[2]);
+  // second line facts from the manual's name cell: the text can be edited by the user, the parameter that sets the action
+  const extra = f[2].split(" · ").slice(1).map(x => x === "Editable message text" ? "ข้อความบนจอผู้ใช้เปลี่ยนได้ (Editable message text) – ลูกค้าอาจเห็นข้อความอื่น ให้ยึดรหัสเป็นหลัก"
+    : x.startsWith("Programmable ") ? `ตั้งการทำงานได้ที่ ${linkify(x.replace(/^Programmable \w+:\s*/, ""), m)}` : esc(x));
   return `<div class="hd"><button class="back" type="button" data-fback>‹ กลับ</button></div>
   <div class="bd" style="display:grid;gap:16px">
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pno big">${esc(f[1])}</span><span class="tag ${f[0]}">${f[0] === "F" ? "FAULT" : ["o", "a"].includes(fam(m)) ? "ALARM" : "WARNING"}</span><h1 style="margin:0">${esc(fName(f))}</h1></div>
-    ${extra ? `<div class="muted" style="font-size:13.5px">${esc(extra)}</div>` : ""}
+    ${extra.length ? `<div class="muted" style="font-size:13.5px;display:grid;gap:4px">${extra.map(x => `<div>${x}</div>`).join("")}</div>` : ""}
     ${t ? `<div class="th"><div class="sub">สาเหตุที่พบบ่อย</div><div>${esc(t.why)}</div>
       ${t.ask.length ? `<div class="sub">ถามลูกค้า</div><ul>${t.ask.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
       ${t.do.length ? `<div class="sub">ตรวจ / แก้ไข</div><ul>${t.do.map(a => `<li>${linkify(a, m)}</li>`).join("")}</ul>` : ""}</div>` : `<div class="muted">ยังไม่มีคำแนะนำภาษาไทยสำหรับโค้ดนี้ – ดูสาเหตุและวิธีแก้ในคู่มือ ABB หัวข้อ Fault tracing</div>`}
