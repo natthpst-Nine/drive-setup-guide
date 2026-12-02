@@ -156,7 +156,7 @@ function convertOne(e, from, to, ctx) {
     const el = w => ["v", "ma"].includes(w);
     r.st = alts.some(dn => Math.abs(dn[0] - x) < 1e-6 && (!dn[1] || !showU || dn[1] === showU.toLowerCase() || (el(dn[1]) && el(showU.toLowerCase()) && new RegExp("\\b" + showU + "\\b", "i").test(r.def)))) ? "def" : "set";
     if (r.unitBad && r.st === "set") r.st = "check";
-    const rg = (tp[6] + " " + tp[5].map(o => o[1]).join(" ")).match(/(-?\d+(?:\.\d+)?)\s*\.\.\.\s*(-?\d+(?:\.\d+)?)/);
+    const rg = (tp[6] + " " + tp[5].map(o => o[1]).join(" ")).match(/(-?\d+(?:\.\d+)?)\s*(?:\.\.\.|…)\s*(-?\d+(?:\.\d+)?)/);   // ranges now use "…" as printed
     if (rg && r.st === "set" && !/^(Motor nominal|Maximum current)/.test(r.label || "") && (x < +rg[1] - 1e-9 || x > +rg[2] + 1e-9)) { r.st = "check"; r.note = (r.note ? r.note + " · " : "") + `นอกช่วงที่ ${to} ตั้งได้ (${rg[1]}…${rg[2]})`; }
     if (r.label === "Maximum current") r.st = "check";
     return r;

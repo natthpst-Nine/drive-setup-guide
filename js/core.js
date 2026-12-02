@@ -1,7 +1,6 @@
 "use strict";
 const D = DSG.params, RECIPES = DSG.recipes, EX = DSG.extra;
 const NAV = EX.nav, XREF = EX.xref, TAGS = EX.tags, MAC = EX.macros;
-const TIPS = EX.tips.map(t => Object.assign(t, { rx: new RegExp(t.re, "i") }));
 const MODELS = ["ACS580", "ACH580", "ACS180", "ACS880", "ACS850", "ACS800", "ACS550", "ACH550"];
 const FAMCOL = { n: 1, x: 2, e: 3, o: 4 };
 for (const m of MODELS) for (const p of D[m].P) p[1] = p[1].replace(/\s+(Source defined by.*|Bit Name.*|Bit Value.*|Bit Function.*|\d{2}\.\d{2}(\s+\d{2}\.\d{2})*)$/, "").trim();

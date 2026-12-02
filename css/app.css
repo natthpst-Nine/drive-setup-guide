@@ -1,14 +1,17 @@
 /* Layout: a technical reference tool — white cards on a light grey desk, manual terminology, parameter sheets as tables. Light-only by choice. */
 :root {
   color-scheme: light;
-  --bg: #f3f5f8; --card: #ffffff; --soft: #f6f8fa; --soft2: #eef1f5; --ink: #18212b; --muted: #5c6774; --line: #dde2e8; --line2: #c9d0d8;
-  --accent: #1f4fbf; --accent-soft: #e9effc; --accent-ink: #ffffff;
+  --bg: #f2f4f7; --card: #ffffff; --soft: #f7f9fb; --soft2: #eef1f5; --ink: #0d1b2a; --muted: #5b6676; --line: #e1e5eb; --line2: #c8d0da;
+  /* white + navy (TG Control): navy for brand, active state and primary action; blue only for links */
+  --navy: #12325a; --navy-2: #1c4479; --link: #1f56a8;
+  --accent: #12325a; --accent-soft: #edf1f7; --accent-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(13,27,42,.05), 0 8px 24px rgba(13,27,42,.05);
   --chg: #8f5200; --chg-bg: #fff4e0; --chg-bar: #e08a00;
   --ok: #17794a; --ok-bg: #e7f5ee; --warn: #8a5300; --warn-bg: #fff4dd; --fault: #b3261e; --fault-bg: #fdecea;
   --f-body: "IBM Plex Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --f-lcd: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
-  --navh: 62px; --r: 10px;
+  --navh: 62px; --r: 12px;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
@@ -692,3 +695,72 @@ body.locked .search, body.locked .model, body.locked .tabs, body.locked .bnav, b
 .docline { font-size: 12.5px; color: var(--muted); padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--soft); }
 .docline a { overflow-wrap: anywhere; }
 .oldhow { text-align: left; margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
+
+/* ---------- design v2 (2026-12): white + navy, one quiet system on every page ---------- */
+body { letter-spacing: .003em; -webkit-font-smoothing: antialiased; }
+a, .mlink, .linkbtn, .docline a { color: var(--link); }
+.top { border-bottom: 0; box-shadow: 0 1px 0 var(--line), 0 6px 24px rgba(13,27,42,.04); }
+.brand b { color: var(--navy); font-weight: 700; font-size: 17.5px; letter-spacing: .005em; }
+.brand small { letter-spacing: .03em; }
+.tabs { gap: 4px; }
+.tabs button { padding: 12px 16px 11px; border-bottom-width: 3px; }
+.tabs button:hover { color: var(--navy); }
+.tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--navy); }
+main { padding-block: 22px 56px; }
+.card { box-shadow: var(--shadow); }
+.card > .hd { padding: 14px 18px; }
+.card > .hd h2 { font-size: 16.5px; font-weight: 700; color: var(--navy); }
+.card > .bd { padding: 16px 18px; }
+h1 { color: var(--navy); letter-spacing: -.005em; }
+.sub { color: var(--muted); letter-spacing: .07em; }
+.input, .search input, .model select { background-color: #fff; border-color: var(--line2); border-radius: 10px; }
+.input:focus, .search input:focus, .model select:focus { outline: none; border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(28,68,121,.13); }
+.btn { border-radius: 9px; border-color: var(--line2); color: var(--navy); }
+.btn:hover { border-color: var(--navy-2); }
+.btn.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn.pri:hover { background: var(--navy-2); border-color: var(--navy-2); }
+.seg { border-radius: 10px; border-color: var(--line2); }
+.seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.pno { background: #eef2f8; border-color: #d8e1ee; color: var(--navy); }
+button.pno:hover { border-color: var(--navy-2); color: var(--navy-2); }
+.pno.big { background: var(--navy); border-color: var(--navy); color: #fff; font-size: 19px; padding: 5px 13px; border-radius: 8px; }
+.tag { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; padding: 2px 9px; }
+.list button { padding: 10px 16px; min-height: 48px; }
+.list button:hover { background: #f6f8fb; }
+.list button[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--navy); }
+.list .g { background: #f7f9fc; color: var(--navy); letter-spacing: .03em; }
+.filters { padding: 14px 16px; }
+.docline { background: #f7f9fc; padding: 9px 18px; }
+.foot { padding-top: 4px; }
+/* phone menu */
+.bnav { box-shadow: 0 -6px 24px rgba(13,27,42,.06); }
+.bnav button[aria-selected="true"] { color: var(--navy); position: relative; }
+.bnav button[aria-selected="true"]::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--navy); }
+/* parameter sheet (drawer) */
+.drawer header { padding: 16px 18px; align-items: center; }
+.drawer header h2 { color: var(--navy); font-size: 18px; }
+.drawer .content { padding: 18px; gap: 18px; }
+.drawer .x { background: #fff; border-color: var(--line2); color: var(--navy); }
+.kv { gap: 8px 18px; font-size: 14.5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; }
+.otable { border: 1px solid var(--line); border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.otable th { background: #f7f9fc; color: var(--muted); font-weight: 600; }
+.otable td, .otable th { padding: 7px 12px; }
+.otable tr:last-child td { border-bottom: 0; }
+.otable td.c { color: var(--navy); font-weight: 600; width: 64px; }
+.otable tr.rsv td { color: var(--muted); opacity: .65; }
+.vnote { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--warn); background: var(--warn-bg); border-radius: 6px; padding: 3px 8px; }
+.vars { display: grid; gap: 10px; }
+.var { display: grid; gap: 10px; border: 1px solid var(--line); border-left: 3px solid var(--navy); border-radius: 10px; padding: 12px 14px; }
+.var > b { color: var(--navy); font-size: 15.5px; }
+.vwhen { font-size: 12.5px; color: var(--muted); }
+/* faults */
+.fbox { box-shadow: var(--shadow); padding: 20px 22px; gap: 14px; }
+.fbox h1 { font-size: 22px; }
+.ffacts { gap: 6px; }
+.ffacts > div { padding-left: 10px; border-left: 2px solid #d8e1ee; }
+.fsrc { padding-top: 12px; }
+@media (max-width: 780px) {
+  main { padding-block: 14px 16px; }
+  .fbox { padding: 16px; }
+  .card > .hd, .card > .bd { padding-inline: 14px; }
+}

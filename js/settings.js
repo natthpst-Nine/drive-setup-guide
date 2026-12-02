@@ -15,7 +15,7 @@ const numOf = s => { const m = String(s || "").match(/^\s*(?:scalar\s*)?(-?\d+(?
 function classify(st, p) {
   if (/^(ตรวจ|อ่าน)/.test(st.v)) return "chk";
   if (!p) return "chg";
-  const d = p[2] || "";
+  const d = macroDefault(S.model, p[0]) || p[2] || "";   // the value after a factory reset (ACS580: ABB standard macro)
   const om = st.v.match(/^([A-Za-z0-9][^()—]*?)\s*\((-?\d+)\)/);
   const name = om ? om[1] : st.v.split(/\s[—(]|\s+-\s/)[0];
   const optNames = p[5].map(o => nrm(o[1]));

@@ -61,6 +61,22 @@ const MACRO_880 = {
        "22.22": "DI4", "23.11": "DI5", "26.11": "AI2 scaled", "31.11": "Not selected" },
   5: { "20.12": "DIIL", "21.03": "Ramp", "22.21": 1, "22.22": "DI4", "22.23": "DI5", "22.24": "DI6", "22.27": 600, "22.28": 900, "22.29": 1200,
        "22.30": 1500, "22.31": 2400, "22.32": 3000, "23.11": "DI3", "25.06": 0.12, "31.11": "Not selected" } };
+// the value a parameter has after a factory reset, where the manual's macro table says something else than the
+// listing's "Def" column (ACS580: listing = Factory macro, the drive starts in ABB standard; 22.11 = AI1 scaled)
+function macroDefault(m, n) {
+  if (m !== "ACS580") return null;
+  const v = (MACRO_DIFF(1) || {})[n], p = pOf(m, n); if (v == null || !p) return null;
+  let opts = p[5].filter(o => /^-?\d+$/.test(o[0]));
+  if (!opts.length) {   // "for the selections, see parameter 10.24": the simulator keeps that list for this parameter
+    const r = (SIMALL[m] || []).find(r => r[0] === n); if (r && r[2] === "o") opts = r[4].map(o => [String(o[0]), o[1]]);
+  }
+  if (opts.length) {
+    const o = opts.find(o => o[0] === String(v)); if (!o) return null;
+    return o[1].trim().toLowerCase() === String(p[2]).trim().toLowerCase() ? null : o[1];
+  }
+  const d = parseFloat(String(p[2]).replace(/[^\d.\-]+/g, " ").trim().split(" ")[0]), unit = (String(p[2]).match(/[A-Za-z%°]+/) || [""])[0];
+  return isFinite(d) && Math.abs(d - v) < 1e-9 ? null : `${v}${unit ? " " + unit : ""}`;
+}
 // a selection named in a macro table -> its code on this drive
 function optCode(n, name) { const m = simMeta(n), o = m && m.opts && m.opts.find(o => o[1].toLowerCase() === String(name).toLowerCase()); return o ? o[0] : null; }
 // in Vector control the same macro uses the speed chain (22.xx) instead of the frequency chain (28.xx)
