@@ -720,7 +720,7 @@ h1 { color: var(--navy); letter-spacing: -.005em; }
 .btn.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
 .btn.pri:hover { background: var(--navy-2); border-color: var(--navy-2); }
 .seg { border-radius: 10px; border-color: var(--line2); }
-.seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.seg button[aria-pressed="true"] { background: #111418; color: #fff; }   /* selected segment: black (user's choice) */
 .pno { background: #eef2f8; border-color: #d8e1ee; color: var(--navy); }
 button.pno:hover { border-color: var(--navy-2); color: var(--navy-2); }
 .pno.big { background: var(--navy); border-color: var(--navy); color: #fff; font-size: 19px; padding: 5px 13px; border-radius: 8px; }
