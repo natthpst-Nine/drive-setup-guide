@@ -86,13 +86,33 @@ document.addEventListener("click", e => {
   const cp = e.target.closest("[data-copy]"); if (cp) copyText(cp.dataset.copy);
 });
 
+/* fault search, shared by the quick search and the Faults page. A code is read the way people say it on the phone:
+   "2310", "F2310", "Fault 2310", "fault: 2310", "A 2B1", "W A2B1", "0x2310"; ACS550 codes also with zeros ("F0016").
+   Words must all appear in the code or name ("over current" finds Overcurrent). */
+function faultHits(q, m) {
+  const split = s => s.replace(/\b0x/g, "").split(/[\s:#,/-]+/).filter(Boolean), raw = q.trim().toLowerCase();
+  const all = split(raw), words = split(raw.replace(/\b(faults?|warnings?|alarms?|codes?|events?)\b/g, " "));
+  if (!words.length) return [];
+  const one = words.join(""), num = c => /^\d+$/.test(c) ? String(+c) : c, digit = /\d/.test(one);
+  // a leading F / W is the type, not part of the code (warning codes do start with A, so only a 5th letter is dropped there)
+  const keys = [one]; if (/^[fw]./.test(one) || /^a.{4}$/.test(one)) keys.push(one.slice(1));
+  const out = [];
+  for (const f of D[m].F) {
+    const c = f[1].toLowerCase(), name = f[2].toLowerCase(), hay = c + " " + name;
+    const s = digit && keys.some(k => num(k) === num(c)) ? 100 : digit && keys.some(k => c.startsWith(k)) ? 60
+      : all.every(w => hay.includes(w)) ? (name.startsWith(all[0]) ? 40 : 30)
+      : words.every(w => hay.includes(w)) ? 20 : 0;   // "fault"/"warning" typed but not in the name
+    if (s) out.push({ f, s });
+  }
+  return out.sort((a, b) => b.s - a.s);
+}
+
 /* quick search */
 let qsItems = [], qsSel = 0;
 function searchAll(q, m) {
+  const out = faultHits(q, m).map(h => ({ t: "f", s: h.s, f: h.f }));
   q = q.trim().toLowerCase(); if (!q) return [];
   if (fam(m) === "a" && /^\d{4}$/.test(q) && !D[m].F.some(f => f[1] === q)) q = q.slice(0, 2) + "." + q.slice(2);
-  const out = [];
-  for (const f of D[m].F) { const c = f[1].toLowerCase(); if (c === q) out.push({ t: "f", s: 100, f }); else if (c.startsWith(q) || f[2].toLowerCase().includes(q)) out.push({ t: "f", s: c.startsWith(q) ? 60 : 30, f }); }
   for (const p of D[m].P) { const n = p[0].toLowerCase(), name = p[1].toLowerCase();
     if (n === q) out.push({ t: "p", s: 100, p }); else if (n.startsWith(q)) out.push({ t: "p", s: 70, p }); else if (name.includes(q)) out.push({ t: "p", s: 40, p }); else if (q.length > 3 && p[3].toLowerCase().includes(q)) out.push({ t: "p", s: 10, p }); }
   return out.sort((a, b) => b.s - a.s).slice(0, 30);
